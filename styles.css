@@ -358,9 +358,10 @@ code {
 
 .hero-title-logo {
   display: block;
-  width: min(92vw, 72rem);
+  /* Taille réduite de moitié : le logo ne doit pas cacher les athlètes */
+  width: min(60vw, 36rem);
   height: auto;
-  max-height: clamp(14rem, 42vw, 24rem);
+  max-height: clamp(7rem, 21vw, 12rem);
   object-fit: contain;
   object-position: left center;
   vertical-align: top;
@@ -370,8 +371,8 @@ code {
 
 @media (max-width: 768px) {
   .hero-title-logo {
-    width: min(94vw, 52rem);
-    max-height: clamp(11rem, 36vw, 18rem);
+    width: min(70vw, 26rem);
+    max-height: clamp(6rem, 18vw, 9rem);
   }
 }
 

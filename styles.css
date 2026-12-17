@@ -968,6 +968,79 @@ code {
   pointer-events: none;
 }
 
+/* Grande carte avec photo de fond et texte en bas */
+.bento-photo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 24rem;
+  padding: 0;
+  background: var(--bg-elevated);
+}
+
+.bento-photo::before {
+  display: none;
+}
+
+.bento-photo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.bento-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(7, 9, 15, 0.95) 0%,
+    rgba(7, 9, 15, 0.7) 32%,
+    rgba(7, 9, 15, 0.1) 65%,
+    rgba(7, 9, 15, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.bento-photo:hover .bento-photo-bg {
+  transform: scale(1.03);
+}
+
+.bento-photo-content {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem;
+}
+
+.bento-photo-content h3 {
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.bento-photo-content p {
+  color: rgba(232, 236, 244, 0.88);
+  max-width: 34rem;
+}
+
+/* Mobile : carte plus haute pour que la photo reste visible au-dessus du texte */
+@media (max-width: 560px) {
+  .bento-photo {
+    min-height: 34rem;
+  }
+
+  .bento-photo-bg {
+    object-position: 80% 20%;
+  }
+
+  .bento-photo-content {
+    padding: 1.4rem;
+  }
+}
+
 .bento-stat {
   font-family: var(--font-display);
   font-size: 5rem;

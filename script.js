@@ -69,7 +69,11 @@
     "PHOTO-2024-07-11-21-45-24.jpg",
     "PHOTO-2025-07-04-22-13-27.jpg",
     "PHOTO-2026-05-15-16-18-51.jpg",
+    "PHOTO-2025-07-02-19-47-20.jpg",
+    "PHOTO-2024-12-25-00-25-37.jpg",
+    "PHOTO-2026-05-15-22-04-34.jpg",
   ];
+  // 11 photos + la carte « Autres photos » = 12 cases (grille toujours complète)
 
   function galleryFileName(src) {
     if (!src) return "";

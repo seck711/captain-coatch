@@ -27,3 +27,6 @@ npm-debug.log*
 .netlify/
 .vercel/
 dist/
+
+# Config locale Claude Code
+.claude/

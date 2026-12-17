@@ -14,6 +14,8 @@ const JPEG_QUALITY = 82;
 const WEBP_QUALITY = 80;
 const SKIP_FILES = new Set(["CC-Logo.png", "CC.png"]);
 
+sharp.cache(false);
+
 async function optimizeFile(filePath) {
   const base = path.basename(filePath);
   if (SKIP_FILES.has(base)) return;
@@ -21,8 +23,11 @@ async function optimizeFile(filePath) {
   const ext = path.extname(filePath).toLowerCase();
   if (![".jpg", ".jpeg", ".png"].includes(ext)) return;
 
-  const before = (await fs.stat(filePath)).size;
-  const pipeline = sharp(filePath)
+  // Lire l'image en mémoire : sous Windows, sharp garde sinon le fichier
+  // ouvert et la réécriture échoue.
+  const input = await fs.readFile(filePath);
+  const before = input.length;
+  const pipeline = sharp(input)
     .rotate()
     .resize(MAX_WIDTH, MAX_WIDTH, {
       fit: "inside",
@@ -43,9 +48,9 @@ async function optimizeFile(filePath) {
   await fs.writeFile(filePath, buffer);
 
   const webpPath = filePath.replace(/\.(jpe?g|png)$/i, ".webp");
-  await sharp(filePath).webp({ quality: WEBP_QUALITY }).toFile(webpPath);
+  await sharp(buffer).webp({ quality: WEBP_QUALITY }).toFile(webpPath);
 
-  const after = (await fs.stat(filePath)).size;
+  const after = buffer.length;
   console.log(
     `  ${base}: ${Math.round(before / 1024)} Ko → ${Math.round(after / 1024)} Ko`
   );

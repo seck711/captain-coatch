@@ -20,55 +20,46 @@ Sur téléphone (même Wi‑Fi) : `http://VOTRE_IP_LOCALE:3000` (ex. `http://172
 
 Avant chaque déploiement Netlify, les images sont **compressées automatiquement** (`npm run build`).
 
-Sur le site en ligne, Netlify sert en plus des versions **WebP redimensionnées** (CDN images). Le diaporama d’accueil ne charge que la slide visible + la suivante.
+Sur le site en ligne, Netlify sert en plus des versions **WebP redimensionnées** (CDN images).
 
-En local, pour tester la compression : `npm install` puis `npm run optimize-images`.
+⚠️ `npm run optimize-images` **remplace les photos d'origine** par leur version compressée. Ne le lancez pas sur vos originaux en local : il est fait pour tourner sur Netlify, au déploiement.
 
 ---
 
 ## Déployer en ligne (accessible à tous)
 
-Le site est **100 % statique** (HTML, CSS, JS, images). Aucun serveur à gérer. Deux options gratuites :
+Le site est **100 % statique** (HTML, CSS, JS, images) et sera servi sur **https://captaincoach.sn**.
+Les adresses du site (`index.html` : `canonical`, `og:url`, `og:image`, `twitter:image` ; `robots.txt` ; `sitemap.xml`) pointent déjà vers ce domaine.
 
-### Option A — Netlify (recommandé, le plus simple)
+> Passez par **GitHub + Netlify** : c'est ce qui lance `npm run build` et compresse les photos (~30 Mo → ~12 Mo).
+> Le glisser-déposer sur app.netlify.com/drop **ne lance pas** le build : les photos partiraient en taille originale.
 
-1. Créez un compte sur [netlify.com](https://www.netlify.com/).
-2. **Glisser-déposer** le dossier du projet sur [app.netlify.com/drop](https://app.netlify.com/drop).
-3. Netlify vous donne une URL du type `https://random-name.netlify.app`.
-4. Renommez le site dans **Site settings → Domain management** (ex. `captain-coach.netlify.app`).
+### 1. Envoyer le code sur GitHub
 
-**Mise à jour après déploiement :** remplacez `https://captain-coach.netlify.app` par votre vraie URL dans :
-
-- `index.html` (balises `canonical`, `og:url`, `og:image`, `twitter:image`)
-- `robots.txt` (ligne `Sitemap`)
-- `sitemap.xml` (balise `loc`)
-
-### Option B — GitHub + Netlify (mises à jour automatiques)
+Le dépôt Git local est déjà créé (branche `main`). Créez un dépôt vide sur [github.com/new](https://github.com/new) (ex. `captain-coach`), puis :
 
 ```powershell
-cd "C:\Users\abdoulaye.seck\Desktop\captain coatch"
-git init
-git add .
-git commit -m "Site vitrine Captain Coach"
-git branch -M main
 git remote add origin https://github.com/VOTRE_COMPTE/captain-coach.git
 git push -u origin main
 ```
 
-Puis sur Netlify : **Add new site → Import from Git** → choisissez le dépôt. Les paramètres sont déjà dans `netlify.toml` (dossier racine, pas de build).
+### 2. Brancher le dépôt sur Netlify
 
-### Option C — GitHub Pages
+1. Sur [app.netlify.com](https://app.netlify.com/) : **Add new site → Import an existing project → GitHub** → choisissez le dépôt.
+2. Ne changez rien aux réglages : tout est dans `netlify.toml` (build `npm install && npm run build`, dossier publié `.`).
+3. Après le premier déploiement, le site est en ligne sur une adresse `https://xxxx.netlify.app`. Chaque `git push` le remet à jour.
 
-1. Poussez le code sur GitHub (commandes ci-dessus).
-2. **Settings → Pages → Source :** branche `main`, dossier `/ (root)`.
-3. URL : `https://VOTRE_COMPTE.github.io/captain-coach/`
-4. Mettez à jour les URLs dans `index.html`, `robots.txt` et `sitemap.xml`.
+### 3. Relier le domaine captaincoach.sn (acheté chez OVH)
 
----
+1. Netlify : **Domain management → Add a domain** → `captaincoach.sn`. Acceptez d'ajouter aussi `www.captaincoach.sn`.
+2. Netlify affiche les enregistrements DNS à créer. Dans l'espace client OVH : **Web Cloud → Noms de domaine → captaincoach.sn → Zone DNS** :
+   - enregistrement **A** pour `captaincoach.sn` (sous-domaine vide) → l'adresse IP indiquée par Netlify ;
+   - enregistrement **CNAME** pour `www` → `xxxx.netlify.app.` (l'adresse Netlify du site).
+   - supprimez les enregistrements **A** / **AAAA** / **CNAME** qu'OVH a mis par défaut sur ces deux noms (page de parking OVH), sinon ils entrent en conflit.
+3. Attendez la propagation (quelques minutes à quelques heures). Netlify crée ensuite le certificat **HTTPS** tout seul (**Domain management → HTTPS**).
+4. Vérifiez que `captaincoach.sn` est le **domaine principal** (*Primary domain*) : `www` et `xxxx.netlify.app` y redirigent alors automatiquement.
 
-## Nom de domaine personnalisé (optionnel)
-
-Sur Netlify ou GitHub Pages, vous pouvez ajouter un domaine acheté (ex. `captaincoach.com`) dans les paramètres du site. Netlify configure le HTTPS automatiquement.
+**Vérifier :** ouvrez https://captaincoach.sn, puis collez le lien dans WhatsApp pour voir l'aperçu (photo + titre).
 
 ---
 

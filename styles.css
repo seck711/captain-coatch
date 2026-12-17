@@ -1824,6 +1824,25 @@ code {
   transform: translateX(4px);
 }
 
+.social-card--email .social-card-icon {
+  background: #fff;
+}
+
+.social-card--email .social-card-icon img {
+  display: block;
+  width: 62%;
+  height: auto;
+}
+
+.social-card--email:hover {
+  background: rgba(234, 67, 53, 0.1);
+  box-shadow: 0 8px 28px rgba(234, 67, 53, 0.18);
+}
+
+.social-card--email .social-card-handle {
+  overflow-wrap: normal;
+}
+
 .social-card--instagram .social-card-icon {
   background: linear-gradient(
     135deg,

@@ -752,6 +752,12 @@ code {
   background: #000;
 }
 
+/* Logo sur fond blanc (image avec fond blanc) */
+.credential-logo--light {
+  background: #fff;
+  padding: 0.3rem;
+}
+
 .credential-logo--icon {
   display: flex;
   align-items: center;

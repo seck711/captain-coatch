@@ -48,7 +48,7 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261218e" />
+    <link rel="stylesheet" href="styles.css?v=20261219c" />
     <link
       rel="preload"
       as="image"
@@ -83,6 +83,7 @@
         <a href="#accueil">Accueil</a>
         <a href="#apropos">À propos</a>
         <a href="#realisations">Réalisations</a>
+        <a href="#nutrition">Nutrition</a>
         <a href="#galerie">Galerie</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
@@ -421,6 +422,59 @@
             </p>
           </article>
         </div>
+      </section>
+
+      <!-- Exemples fixes + plats du jour : remplis par script.js, gérés depuis /admin -->
+      <section id="nutrition" class="section nutrition">
+        <div class="section-header">
+          <span class="section-tag">Nutrition</span>
+          <h2>Bien manger pour performer</h2>
+          <p class="section-lead">
+            L'entraînement ne fait pas tout : l'assiette compte aussi.
+            Voici trois exemples de plats proposés par Captain Coach.
+          </p>
+        </div>
+        <div class="exemples">
+          <figure class="exemple">
+            <img src="images/plats/poulet-roti-riz-legumes.jpg" alt="Poulet rôti, riz et légumes" loading="lazy" width="900" height="900" />
+            <figcaption>Poulet rôti, riz et légumes</figcaption>
+          </figure>
+          <figure class="exemple">
+            <img src="images/plats/boeuf-pommes-de-terre-legumes.jpg" alt="Bœuf grillé, pommes de terre et légumes" loading="lazy" width="900" height="900" />
+            <figcaption>Bœuf grillé, pommes de terre et légumes</figcaption>
+          </figure>
+          <figure class="exemple">
+            <img src="images/plats/poulet-grille-riz-saute.jpg" alt="Poulet grillé, riz sauté aux légumes" loading="lazy" width="900" height="900" />
+            <figcaption>Poulet grillé, riz sauté aux légumes</figcaption>
+          </figure>
+        </div>
+        <div class="nutrition-action">
+          <button id="voir-plats" class="btn btn-primary" type="button" aria-expanded="false" aria-controls="plats-du-jour" hidden>
+            Voir les plats du jour
+          </button>
+          <a
+            id="demander-plats"
+            class="btn btn-primary"
+            href="https://wa.me/221773359063?text=Bonjour%20Captain%20Coach%2C%20quels%20sont%20les%20plats%20du%20jour%20%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Demander les plats du jour
+          </a>
+        </div>
+        <div id="plats-du-jour" class="plats" hidden></div>
+        <template id="plat-modele">
+          <article class="plat">
+            <img class="plat-photo" alt="" loading="lazy" width="1400" height="1050" />
+            <div class="plat-content">
+              <span class="plat-badge">Plat du jour</span>
+              <h3></h3>
+              <p class="plat-description"></p>
+              <p class="plat-prix"></p>
+              <a class="btn btn-primary" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a>
+            </div>
+          </article>
+        </template>
       </section>
 
       <section id="galerie" class="section gallery">
@@ -938,6 +992,6 @@
       <p class="footer-year">© <span id="year"></span> Captain Coach · Tous droits réservés · Site réalisé par Abdouseck</p>
     </footer>
 
-    <script src="script.js?v=20261218"></script>
+    <script src="script.js?v=20261219c"></script>
   </body>
 </html>

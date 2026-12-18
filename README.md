@@ -101,3 +101,11 @@ Classes optionnelles : `gallery-item-tall` (portrait), `gallery-item-wide` (band
 ## Personnaliser le texte
 
 Les blocs **À propos**, **Réalisations** et les légendes de la galerie sont modifiables dans `index.html`. Couleurs et mise en page : variables en tête de `styles.css` (`--accent`, `--bg`, etc.).
+
+## Plats du jour (page admin)
+
+Tanor gère les plats du jour (12 maximum) depuis **https://captaincoach.sn/admin** : photo, nom, description, prix. Ils s'affichent dans la section « Nutrition » en une minute environ, sans redéploiement. Sans plat publié, le bouton « Voir les plats du jour » devient « Demander les plats du jour » (WhatsApp). Les trois plats d'exemple sont fixes : `index.html` et `images/plats/`.
+
+- **Mot de passe** : variable d'environnement `ADMIN_PASSWORD` dans Netlify (Project configuration → Environment variables), 16 caractères minimum, à cocher comme valeur secrète. Redéployer après l'avoir créée ou changée. Le changer déconnecte tous les appareils.
+- **Code** : `admin/` (page), `netlify/functions/` (serveur), `netlify/lib/auth.mjs` (connexion). Les plats et leurs photos sont stockés dans Netlify Blobs.
+- **Test en local** : `npm install`, puis `npm run dev` et http://localhost:3001/admin/. Le mot de passe de test est dans `scripts/dev-server.mjs`. `npm start` n'inclut pas la partie serveur.

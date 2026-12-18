@@ -5,10 +5,14 @@
   "scripts": {
     "start": "npx --yes serve -l 3000",
     "start:lan": "npx --yes serve -l 3000 --listen 0.0.0.0",
+    "dev": "node scripts/dev-server.mjs",
     "optimize-images": "node scripts/optimize-images.mjs",
     "build": "npm run optimize-images"
   },
   "devDependencies": {
     "sharp": "^0.33.5"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.14"
   }
 }

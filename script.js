@@ -8,6 +8,56 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  // Plats du jour (publiés depuis /admin)
+  function showPlats(plats) {
+    var grid = document.getElementById("plats-du-jour");
+    var model = document.getElementById("plat-modele");
+    var openButton = document.getElementById("voir-plats");
+    if (!grid || !plats || !plats.length) return;
+
+    plats.forEach(function (plat) {
+      var card = model.content.cloneNode(true);
+      var photo = card.querySelector("img");
+      photo.src = "/api/plat-photo/" + plat.photo;
+      photo.alt = plat.nom;
+      card.querySelector("h3").textContent = plat.nom;
+      card.querySelector(".plat-description").textContent = plat.description;
+      card.querySelector(".plat-prix").textContent = plat.prix;
+      card.querySelector("a").href =
+        "https://wa.me/221773359063?text=" +
+        encodeURIComponent(
+          "Bonjour Captain Coach, je suis intéressé(e) par ce plat : " + plat.nom + "."
+        );
+      grid.appendChild(card);
+    });
+
+    // 1 plat : grande carte · 2 ou 4 : deux colonnes · sinon : trois colonnes
+    if (plats.length === 1) grid.classList.add("plats--un");
+    else if (plats.length === 2 || plats.length === 4) grid.classList.add("plats--deux");
+
+    function openPlats() {
+      grid.hidden = false;
+      openButton.setAttribute("aria-expanded", "true");
+      grid.scrollIntoView({ block: "start" });
+    }
+
+    document.getElementById("demander-plats").hidden = true;
+    openButton.hidden = false;
+    openButton.addEventListener("click", openPlats);
+    if (window.location.hash === "#plats-du-jour") openPlats();
+  }
+
+  fetch("/api/plat")
+    .then(function (response) {
+      return response.ok ? response.json() : {};
+    })
+    .then(function (data) {
+      showPlats(data.plats);
+    })
+    .catch(function () {
+      // Sans réponse du serveur, le bouton « Demander les plats du jour » reste affiché
+    });
+
   var HERO_IMG_WIDTH = 1600;
   var GALLERY_IMG_WIDTH = 900;
   var LIGHTBOX_IMG_WIDTH = 1920;

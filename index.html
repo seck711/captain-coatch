@@ -48,7 +48,7 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261222c" />
+    <link rel="stylesheet" href="styles.css?v=20261222e" />
     <link
       rel="preload"
       as="image"
@@ -90,7 +90,7 @@
     </header>
 
     <main>
-      <section id="accueil" class="hero">
+      <section id="accueil" class="hero" tabindex="-1">
         <div class="hero-media" id="hero-slideshow" aria-hidden="true">
           <div class="hero-slides">
             <div class="hero-slide is-active">
@@ -1001,6 +1001,16 @@
       <p class="footer-year">© <span id="year"></span> Captain Coach · Tous droits réservés · Site réalisé par Abdouseck</p>
     </footer>
 
-    <script src="script.js?v=20261221b"></script>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Revenir en haut de la page" hidden>
+      <svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" />
+        <circle class="back-to-top-progress" cx="24" cy="24" r="22" pathLength="100" />
+      </svg>
+      <svg class="back-to-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
+        <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="script.js?v=20261222d"></script>
   </body>
 </html>

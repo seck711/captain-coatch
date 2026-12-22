@@ -211,10 +211,32 @@
       : [];
     var ticking = false;
 
+    // Flèche « retour en haut » : anneau qui se remplit pendant la lecture
+    var topButton = document.getElementById("back-to-top");
+    var topProgress = topButton && topButton.querySelector(".back-to-top-progress");
+    if (topButton) {
+      topButton.hidden = false;
+      topButton.addEventListener("click", function () {
+        topButton.classList.add("is-launching");
+        window.setTimeout(function () {
+          topButton.classList.remove("is-launching");
+        }, 700);
+        window.scrollTo({ top: 0, behavior: motionOk ? "smooth" : "auto" });
+        var home = document.getElementById("accueil");
+        if (home) home.focus({ preventScroll: true });
+      });
+    }
+
     function update() {
       ticking = false;
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+      var ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      bar.style.transform = "scaleX(" + ratio + ")";
+      if (topButton) {
+        topButton.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.9);
+        topButton.classList.toggle("is-bottom", ratio > 0.97);
+        topProgress.style.strokeDashoffset = String(100 - ratio * 100);
+      }
       var vh = window.innerHeight;
       parallax.forEach(function (img) {
         var r = img.parentElement.getBoundingClientRect();

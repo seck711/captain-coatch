@@ -195,6 +195,108 @@
 
   enhanceContentImages();
 
+  var motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Barre de progression de lecture + légère profondeur des photos
+  (function scrollEffects() {
+    var bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    var parallax = motionOk
+      ? Array.prototype.slice.call(
+          document.querySelectorAll(".about-portrait-frame img, .bento-photo-bg")
+        )
+      : [];
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+      var vh = window.innerHeight;
+      parallax.forEach(function (img) {
+        var r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var progress = (r.top + r.height / 2 - vh / 2) / vh; // -1 … 1
+        img.style.translate = "0 " + (progress * -6).toFixed(2) + "%";
+      });
+    }
+
+    function request() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    update();
+  })();
+
+  // Cartes qui s'inclinent en suivant la souris (ordinateur seulement)
+  (function tiltCards() {
+    if (!motionOk || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var selector = ".exemple, .plat, .credential-card, .about-card, .bento-item";
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target.closest && e.target.closest(selector);
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add("is-tilting");
+      card.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (y * -8).toFixed(2) + "deg");
+      card.style.setProperty("--mx", ((x + 0.5) * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", ((y + 0.5) * 100).toFixed(1) + "%");
+    });
+    document.addEventListener(
+      "pointerout",
+      function (e) {
+        var card = e.target.closest && e.target.closest(selector);
+        if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
+        card.classList.remove("is-tilting");
+        card.style.removeProperty("--rx");
+        card.style.removeProperty("--ry");
+      },
+      true
+    );
+  })();
+
+  // Apparition en douceur des blocs au défilement
+  (function revealOnScroll() {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    var targets = document.querySelectorAll(
+      ".section-header, .about-intro > *, .about-subtitle, .credential-card, .about-card, " +
+        ".bento-item, .exemple, .nutrition-action, .gallery-grid--photos > .gallery-item, " +
+        ".whatsapp-card, .social-panel"
+    );
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+    targets.forEach(function (el) {
+      var siblings = el.parentElement ? el.parentElement.children : [];
+      var index = Array.prototype.indexOf.call(siblings, el);
+      el.style.transitionDelay = String(Math.min(index, 3) * 90) + "ms";
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+  })();
+
   function onScroll() {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -236,9 +338,7 @@
       heroIndex = index;
     }
 
-    function nextHeroSlide() {
-      showHeroSlide((heroIndex + 1) % heroSlides.length);
-    }
+    var nextHeroSlide;
 
     function startHeroSlideshow() {
       if (heroTimer) clearInterval(heroTimer);
@@ -262,25 +362,41 @@
 
     showHeroSlide(0);
 
-    var pendingHero = heroPhotos.length;
-    if (!pendingHero) {
+    // Photos chargées une à une : la première tout de suite, chaque suivante
+    // juste avant d'être affichée (au lieu des 11 dès l'ouverture du site).
+    var HERO_SLIDE_WIDTH = window.innerWidth <= 768 ? 900 : HERO_IMG_WIDTH;
+
+    function loadHeroPhoto(img) {
+      var raw = img && img.getAttribute("data-src");
+      if (!raw) return;
+      img.removeAttribute("data-src");
+      setImageSrc(img, raw, HERO_SLIDE_WIDTH);
+    }
+
+    function isHeroPhotoReady(img) {
+      return !img || (!img.getAttribute("data-src") && img.complete && img.naturalWidth > 0);
+    }
+
+    nextHeroSlide = function () {
+      var next = (heroIndex + 1) % heroSlides.length;
+      var img = heroPhotos[next];
+      if (!isHeroPhotoReady(img)) {
+        loadHeroPhoto(img); // pas encore prête : on la montrera au tour suivant
+        return;
+      }
+      showHeroSlide(next);
+      loadHeroPhoto(heroPhotos[(next + 1) % heroSlides.length]);
+    };
+
+    var firstHero = heroPhotos[0];
+    function onFirstHeroReady() {
+      loadHeroPhoto(heroPhotos[1]);
       tryStartHeroSlideshow();
-    } else {
-      heroPhotos.forEach(function (img) {
-        function onDone() {
-          if (--pendingHero === 0) tryStartHeroSlideshow();
-        }
-        if (img.complete) onDone();
-        else {
-          img.addEventListener("load", onDone, { once: true });
-          img.addEventListener("error", onDone, { once: true });
-        }
-      });
-      setTimeout(function () {
-        if (!heroTimer && !prefersReducedMotion.matches) {
-          tryStartHeroSlideshow();
-        }
-      }, 6000);
+    }
+    if (!firstHero || firstHero.complete) onFirstHeroReady();
+    else {
+      firstHero.addEventListener("load", onFirstHeroReady, { once: true });
+      firstHero.addEventListener("error", onFirstHeroReady, { once: true });
     }
 
     prefersReducedMotion.addEventListener("change", function (e) {

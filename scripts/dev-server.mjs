@@ -39,7 +39,10 @@ const TYPES = {
 };
 
 async function handle(req, res) {
-  const url = new URL(req.url, `http://localhost:${PORT}`);
+  // Adresse réelle utilisée dans le navigateur (localhost ou 127.0.0.1) :
+  // sinon la vérification d’origine refuse la connexion.
+  const host = /^(localhost|127\.0\.0\.1):\d+$/.test(req.headers.host || "") ? req.headers.host : `localhost:${PORT}`;
+  const url = new URL(req.url, `http://${host}`);
 
   for (const fn of functions) {
     const base = fn.config.path.replace("/:id", "");

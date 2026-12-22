@@ -6,9 +6,9 @@
   --border: rgba(255, 255, 255, 0.08);
   --text: #e8ecf4;
   --muted: #94a0b8;
-  --accent: #5eead4;
-  --accent-dim: #2dd4bf;
-  --accent-glow: rgba(94, 234, 212, 0.35);
+  --accent: #e0c48f;
+  --accent-dim: #c9a46a;
+  --accent-glow: rgba(201, 164, 106, 0.35);
   --warning: #fbbf24;
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
@@ -138,7 +138,7 @@ code {
 }
 
 .logo:hover .logo-img {
-  filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.35))
+  filter: drop-shadow(0 0 18px rgba(201, 164, 106, 0.35))
     drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
   transform: scale(1.02);
 }
@@ -541,8 +541,8 @@ code {
   height: 28rem;
   background: radial-gradient(
     ellipse,
-    rgba(94, 234, 212, 0.1) 0%,
-    rgba(94, 234, 212, 0.03) 45%,
+    rgba(201, 164, 106, 0.1) 0%,
+    rgba(201, 164, 106, 0.03) 45%,
     transparent 70%
   );
   pointer-events: none;
@@ -559,11 +559,12 @@ code {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 2rem;
-  align-items: center;
+  align-items: stretch;
   margin-bottom: 3.5rem;
 }
 
 .about-portrait {
+  position: relative;
   margin: 0;
 }
 
@@ -571,7 +572,8 @@ code {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  min-height: 30rem;
   border: 1px solid var(--border);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
@@ -600,20 +602,26 @@ code {
   transform: scale(1.04);
 }
 
+/* Nom posé sur la photo : photo et citation commencent et finissent à la même hauteur */
 .about-portrait figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  margin-top: 1rem;
-  padding-left: 0.25rem;
+  padding: 1.5rem 1.75rem;
+  pointer-events: none;
 }
 
 .about-portrait-name {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text);
+  color: #fff;
 }
 
 .about-portrait-role {
@@ -621,11 +629,14 @@ code {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #e0c48f;
 }
 
 .about-story {
-  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.25rem 2.5rem;
 }
 
 .about-quote {
@@ -662,8 +673,8 @@ code {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.75rem;
-  background: rgba(94, 234, 212, 0.1);
-  border: 1px solid rgba(94, 234, 212, 0.2);
+  background: rgba(201, 164, 106, 0.1);
+  border: 1px solid rgba(201, 164, 106, 0.2);
   color: var(--accent);
 }
 
@@ -728,7 +739,7 @@ code {
 }
 
 .credential-card:hover {
-  border-color: rgba(94, 234, 212, 0.28);
+  border-color: rgba(201, 164, 106, 0.28);
   transform: translateY(-3px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
@@ -835,7 +846,7 @@ code {
 }
 
 .about-card:hover {
-  border-color: rgba(94, 234, 212, 0.28);
+  border-color: rgba(201, 164, 106, 0.28);
   transform: translateY(-3px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
@@ -852,8 +863,8 @@ code {
   height: 2.75rem;
   margin-bottom: 1rem;
   border-radius: 0.85rem;
-  background: rgba(94, 234, 212, 0.08);
-  border: 1px solid rgba(94, 234, 212, 0.18);
+  background: rgba(201, 164, 106, 0.08);
+  border: 1px solid rgba(201, 164, 106, 0.18);
   color: var(--accent);
 }
 
@@ -881,15 +892,16 @@ code {
     gap: 1.75rem;
   }
 
-  .about-portrait-frame {
-    max-width: 22rem;
+  .about-portrait {
+    width: 100%;
+    max-width: 24rem;
     margin: 0 auto;
   }
 
-  .about-portrait figcaption {
-    align-items: center;
-    text-align: center;
-    padding-left: 0;
+  .about-portrait-frame {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
   }
 
   .about-grid,
@@ -934,7 +946,7 @@ code {
 }
 
 .bento-item:hover {
-  border-color: rgba(94, 234, 212, 0.25);
+  border-color: rgba(201, 164, 106, 0.25);
   transform: translateY(-2px);
 }
 
@@ -1046,14 +1058,14 @@ code {
   font-family: var(--font-display);
   font-size: 5rem;
   line-height: 1;
-  color: rgba(94, 234, 212, 0.15);
+  color: rgba(201, 164, 106, 0.15);
   display: block;
   margin-bottom: 0.5rem;
 }
 
 .bento-highlight {
-  border-color: rgba(94, 234, 212, 0.25);
-  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.08);
+  border-color: rgba(201, 164, 106, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 106, 0.08);
 }
 
 @media (max-width: 900px) {
@@ -1174,7 +1186,7 @@ code {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);
-  border: 1px solid rgba(94, 234, 212, 0.35);
+  border: 1px solid rgba(201, 164, 106, 0.35);
   border-radius: 999px;
 }
 
@@ -1379,7 +1391,7 @@ code {
 }
 
 .gallery-more-card:hover {
-  border-color: rgba(94, 234, 212, 0.45);
+  border-color: rgba(201, 164, 106, 0.45);
   transform: translateY(-2px);
 }
 
@@ -1388,7 +1400,7 @@ code {
     to top,
     rgba(7, 9, 15, 0.78) 0%,
     rgba(7, 9, 15, 0.3) 55%,
-    rgba(94, 234, 212, 0.1) 100%
+    rgba(201, 164, 106, 0.1) 100%
   );
 }
 
@@ -1412,8 +1424,8 @@ code {
   font-size: 2rem;
   line-height: 1;
   color: var(--accent);
-  background: rgba(94, 234, 212, 0.12);
-  border: 1px solid rgba(94, 234, 212, 0.25);
+  background: rgba(201, 164, 106, 0.12);
+  border: 1px solid rgba(201, 164, 106, 0.25);
 }
 
 .gallery-more-label {
@@ -1567,7 +1579,7 @@ code {
 .lightbox-close:hover,
 .lightbox-nav:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(94, 234, 212, 0.35);
+  border-color: rgba(201, 164, 106, 0.35);
 }
 
 .lightbox-close:focus-visible,
@@ -1732,7 +1744,7 @@ code {
   background: radial-gradient(
     ellipse,
     rgba(37, 211, 102, 0.12) 0%,
-    rgba(94, 234, 212, 0.06) 40%,
+    rgba(201, 164, 106, 0.06) 40%,
     transparent 70%
   );
   pointer-events: none;
@@ -1756,8 +1768,8 @@ code {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--accent);
-  background: rgba(94, 234, 212, 0.08);
-  border: 1px solid rgba(94, 234, 212, 0.2);
+  background: rgba(201, 164, 106, 0.08);
+  border: 1px solid rgba(201, 164, 106, 0.2);
   border-radius: 999px;
 }
 
@@ -2111,4 +2123,796 @@ code {
   margin: 0.5rem 0 0;
   font-size: 0.8rem;
   opacity: 0.7;
+}
+
+/* ==========================================================================
+   Thème clair
+   Le contenu passe sur fond clair. L'accueil (photos), le contact, le pied de
+   page et les zones posées sur des photos restent sombres : ils redéfinissent
+   les couleurs sombres d'origine pour eux seuls.
+   ========================================================================== */
+:root {
+  --bg: #f6f4ef;
+  --bg-elevated: #ffffff;
+  --bg-band: #ffffff;
+  --surface: rgba(11, 18, 32, 0.045);
+  --border: rgba(11, 18, 32, 0.09);
+  --text: #0b1220;
+  --muted: #566073;
+  --accent: #7a5a30;
+  --accent-dim: #9a7442;
+  --accent-glow: rgba(154, 116, 66, 0.28);
+  --btn-bg: linear-gradient(135deg, #a8824c, #7f5f33);
+  --btn-text: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.05), 0 6px 18px rgba(11, 18, 32, 0.06);
+  --shadow-lg: 0 2px 6px rgba(11, 18, 32, 0.06), 0 22px 48px rgba(11, 18, 32, 0.13);
+}
+
+.hero,
+.lightbox,
+.bento-photo,
+.gallery-more-card,
+.gallery-item figcaption,
+.whatsapp-card {
+  --bg: #07090f;
+  --bg-elevated: #0e121c;
+  --surface: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e8ecf4;
+  --muted: #a3adc2;
+  --accent: #e0c48f;
+  --accent-dim: #c9a46a;
+  --accent-glow: rgba(201, 164, 106, 0.35);
+  --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.4);
+  color: var(--text);
+}
+
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(193, 154, 96, 0.35);
+  color: #0b1220;
+}
+
+.noise {
+  opacity: 0.02;
+}
+
+/* Boutons : un seul turquoise vif, lisible partout */
+.btn-primary,
+.site-nav .nav-cta,
+.site-nav .nav-cta:hover,
+.site-header:not(.is-scrolled) .site-nav .nav-cta,
+.site-header:not(.is-scrolled) .site-nav .nav-cta:hover {
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  box-shadow: 0 8px 24px rgba(139, 106, 62, 0.32);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(139, 106, 62, 0.4);
+}
+
+/* En-tête : transparent sur les photos, blanc dès qu'on descend */
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom-color: var(--border);
+  box-shadow: 0 6px 24px rgba(11, 18, 32, 0.06);
+}
+
+.site-header.is-scrolled .logo-img,
+.site-header.is-scrolled .logo:hover .logo-img {
+  filter: brightness(0);
+}
+
+.site-header.is-scrolled .site-nav a {
+  color: #3a4456;
+}
+
+.site-header.is-scrolled .site-nav a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.site-header:not(.is-scrolled) .nav-toggle {
+  background: rgba(7, 9, 15, 0.45);
+}
+
+.site-header:not(.is-scrolled) .nav-toggle span {
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 18px 40px rgba(11, 18, 32, 0.12);
+  }
+
+  .site-header:not(.is-scrolled) .site-nav a,
+  .site-header .site-nav a {
+    color: var(--text);
+    text-shadow: none;
+  }
+}
+
+/* L'accueil reste une grande image sombre, nette jusqu'en bas */
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 9, 15, 0.7) 0%,
+    rgba(7, 9, 15, 0.2) 24%,
+    rgba(7, 9, 15, 0.08) 46%,
+    rgba(7, 9, 15, 0.72) 70%,
+    rgba(7, 9, 15, 0.92) 100%
+  );
+}
+
+.hero-inner > * {
+  animation: hero-in 0.9s var(--ease-out) both;
+}
+
+.hero-inner > :nth-child(2) { animation-delay: 0.1s; }
+.hero-inner > :nth-child(3) { animation-delay: 0.2s; }
+.hero-inner > :nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+/* Bandes pleine largeur : les sections alternent crème et blanc */
+.achievements,
+.gallery,
+.contact {
+  max-width: none;
+  padding-left: max(1.5rem, calc(50% - 34.5rem));
+  padding-right: max(1.5rem, calc(50% - 34.5rem));
+}
+
+.achievements {
+  padding-left: max(1.5rem, calc(50% - 38.5rem));
+  padding-right: max(1.5rem, calc(50% - 38.5rem));
+}
+
+.achievements,
+.gallery {
+  background: var(--bg-band);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.contact {
+  background: radial-gradient(ellipse at 50% 0%, rgba(193, 154, 96, 0.12), transparent 60%), var(--bg);
+}
+
+.site-footer {
+  background: var(--bg);
+  border-top-color: var(--border);
+}
+
+/* Titres de section : petit trait turquoise devant l'étiquette */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-tag::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.contact-header .section-tag::before {
+  display: none;
+}
+
+.section h2 {
+  color: var(--text);
+}
+
+/* Cartes blanches avec ombre douce */
+.glass {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: none;
+}
+
+.bento-item,
+.exemple,
+.plat,
+.gallery-item {
+  box-shadow: var(--shadow-sm);
+}
+
+.credential-card:hover,
+.about-card:hover,
+.bento-item:hover,
+.exemple:hover,
+.plat:hover {
+  border-color: rgba(154, 116, 66, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.exemple,
+.plat {
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s, border-color 0.3s;
+}
+
+.exemple:hover,
+.plat:hover {
+  transform: translateY(-4px);
+}
+
+.exemple img,
+.plat-photo {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.exemple:hover img {
+  transform: scale(1.04);
+}
+
+.exemple {
+  isolation: isolate;
+}
+
+.about-portrait-frame {
+  box-shadow: var(--shadow-lg);
+}
+
+.about-glow {
+  background: radial-gradient(ellipse, rgba(193, 154, 96, 0.16) 0%, transparent 70%);
+}
+
+.about-highlight-icon,
+.about-card-icon {
+  background: rgba(154, 116, 66, 0.08);
+  border-color: rgba(154, 116, 66, 0.18);
+}
+
+.credential-logo {
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(11, 18, 32, 0.08);
+}
+
+.credential-logo--round {
+  background: #000;
+}
+
+.credential-logo--icon {
+  background: rgba(154, 116, 66, 0.08);
+}
+
+.plat-badge {
+  border-color: rgba(154, 116, 66, 0.3);
+  background: rgba(154, 116, 66, 0.07);
+}
+
+.bento-highlight {
+  border-color: rgba(154, 116, 66, 0.3);
+  box-shadow: var(--shadow-sm), inset 0 3px 0 var(--accent-dim);
+}
+
+.gallery-item {
+  border-color: transparent;
+}
+
+/* Apparition en douceur au défilement (ajoutée par script.js) */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.7s var(--ease-out), translate 0.7s var(--ease-out),
+    transform 0.3s var(--ease-out), box-shadow 0.3s, border-color 0.3s;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-inner > * {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* À propos : la photo suit la hauteur du texte (l'image ne pousse plus la colonne) */
+.about-portrait-frame img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 900px) {
+  .about-portrait-frame img {
+    position: static;
+  }
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+/* Barre de progression de lecture */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  height: 3px;
+  background: linear-gradient(90deg, #e0c48f, #a8824c, #7f5f33);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Accueil : zoom lent sur chaque photo (effet cinéma) */
+.hero-slide img {
+  scale: 1.12;
+}
+
+.hero-slide.is-active img {
+  animation: ken-burns 7s linear both;
+}
+
+@keyframes ken-burns {
+  from { scale: 1.12; }
+  to { scale: 1; }
+}
+
+/* Accueil : le logo arrive en se précisant, les boutons ensuite */
+.hero-inner > .hero-title {
+  animation: logo-in 1.2s var(--ease-out) 0.1s both;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    filter: blur(12px);
+  }
+}
+
+.hero-kicker {
+  position: relative;
+}
+
+/* Reflet qui balaie les boutons principaux */
+.btn-primary,
+.site-nav .nav-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after,
+.site-nav .nav-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  translate: -120% 0;
+  animation: shine 4.5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0%, 55% { translate: -120% 0; }
+  85%, 100% { translate: 120% 0; }
+}
+
+/* Bandeau défilant */
+.ribbon {
+  position: relative;
+  z-index: 3;
+  margin: -1.6rem 0 0;
+  padding: 0.95rem 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #a8824c, #7f5f33);
+  rotate: -1.5deg;
+  width: 104%;
+  margin-left: -2%;
+  box-shadow: 0 14px 34px rgba(127, 95, 51, 0.35);
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: ribbon 32s linear infinite;
+}
+
+.ribbon:hover .ribbon-track {
+  animation-play-state: paused;
+}
+
+.ribbon-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.ribbon-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-right: 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.ribbon-group span::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  rotate: 45deg;
+  background: #f3e3c3;
+}
+
+@keyframes ribbon {
+  to { translate: -50% 0; }
+}
+
+/* Titres de section : le texte monte derrière un cache, le trait s'allonge */
+.section-header.reveal h2 {
+  clip-path: inset(0 0 100% 0);
+  translate: 0 0.6em;
+  transition: clip-path 0.9s var(--ease-out) 0.15s, translate 0.9s var(--ease-out) 0.15s;
+}
+
+.section-header.reveal.is-visible h2 {
+  clip-path: inset(0 0 -10% 0);
+  translate: 0 0;
+}
+
+.section-header.reveal .section-tag::before {
+  width: 0;
+  transition: width 0.8s var(--ease-out) 0.3s;
+}
+
+.section-header.reveal.is-visible .section-tag::before {
+  width: 1.75rem;
+}
+
+/* Photos de la galerie : arrivent en se resserrant */
+.gallery-item.reveal img {
+  scale: 1.18;
+  transition: scale 1.4s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.gallery-item.reveal.is-visible img {
+  scale: 1;
+}
+
+.gallery-item.reveal {
+  translate: 0 40px;
+  scale: 0.96;
+  transition: opacity 0.8s var(--ease-out), translate 0.8s var(--ease-out), scale 0.8s var(--ease-out);
+}
+
+.gallery-item.reveal.is-visible {
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Photos avec effet de profondeur (déplacées au défilement par script.js) */
+.about-portrait-frame img,
+.bento-photo-bg {
+  scale: 1.12;
+  will-change: translate;
+}
+
+/* Cartes qui s'inclinent en suivant la souris, avec un reflet */
+.exemple,
+.plat,
+.credential-card,
+.about-card,
+.bento-item {
+  --rx: 0deg;
+  --ry: 0deg;
+}
+
+.is-tilting {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) !important;
+  transition: transform 0.12s linear, box-shadow 0.3s, border-color 0.3s, opacity 0.7s, translate 0.7s !important;
+  background-image: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 196, 143, 0.18),
+    transparent 55%
+  );
+}
+
+/* Icônes qui bougent au survol */
+.about-card:hover .about-card-icon,
+.credential-card:hover .credential-logo,
+.about-highlights li:hover .about-highlight-icon {
+  animation: wiggle 0.6s var(--ease-out);
+}
+
+@keyframes wiggle {
+  30% { rotate: -10deg; scale: 1.12; }
+  60% { rotate: 6deg; }
+}
+
+/* Halos qui dérivent lentement */
+.about-glow,
+.contact-glow {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to { translate: -12% 10%; scale: 1.2; }
+}
+
+/* WhatsApp : badge et icône vivants */
+.whatsapp-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  animation: ping 2.2s ease-out infinite;
+}
+
+@keyframes ping {
+  to { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-icon {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { translate: 0 -8px; rotate: -6deg; }
+}
+
+/* Cartes réseaux : apparition en cascade */
+.social-grid > li {
+  animation: none;
+}
+
+.social-panel.reveal .social-grid > li {
+  opacity: 0;
+  translate: 24px 0;
+  transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out);
+}
+
+.social-panel.reveal.is-visible .social-grid > li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.social-panel.reveal.is-visible .social-grid > li:nth-child(2) { transition-delay: 0.08s; }
+.social-panel.reveal.is-visible .social-grid > li:nth-child(3) { transition-delay: 0.16s; }
+.social-panel.reveal.is-visible .social-grid > li:nth-child(4) { transition-delay: 0.24s; }
+.social-panel.reveal.is-visible .social-grid > li:nth-child(5) { transition-delay: 0.32s; }
+
+@media (max-width: 768px) {
+  .ribbon {
+    margin-top: -1.1rem;
+    padding: 0.75rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active img,
+  .ribbon-track,
+  .about-glow,
+  .contact-glow,
+  .whatsapp-icon,
+  .whatsapp-badge::before,
+  .btn-primary::after,
+  .site-nav .nav-cta::after {
+    animation: none;
+  }
+
+  .section-header.reveal h2,
+  .gallery-item.reveal,
+  .gallery-item.reveal img,
+  .social-panel.reveal .social-grid > li {
+    clip-path: none;
+    translate: none;
+    scale: none;
+    opacity: 1;
+  }
+}
+
+/* Le bandeau incliné ne doit pas créer de défilement horizontal */
+.ribbon-wrap {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  margin: -2.6rem 0 -1rem;
+  padding: 1rem 0;
+}
+
+.ribbon-wrap .ribbon {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .ribbon-wrap {
+    margin-top: -2.1rem;
+  }
+}
+
+/* Pied de page : marron clair, assorti aux boutons beige */
+.site-footer {
+  position: relative;
+  padding: 2.75rem 1.5rem 2.25rem;
+  color: #5c4527;
+  background: linear-gradient(180deg, #ead9bb 0%, #dcc39a 100%);
+  border-top: 0;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e0c48f, #a8824c, #7f5f33, #a8824c, #e0c48f);
+}
+
+.site-footer .footer-location {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, #a8824c, #7f5f33);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(127, 95, 51, 0.3);
+}
+
+.site-footer .footer-year {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: #5c4527;
+  opacity: 1;
+}
+
+/* Contact en clair : carte WhatsApp verte, réseaux sur carte blanche */
+.contact {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 164, 106, 0.18), transparent 60%),
+    var(--bg);
+}
+
+.contact-glow {
+  background: radial-gradient(
+    ellipse,
+    rgba(37, 211, 102, 0.12) 0%,
+    rgba(201, 164, 106, 0.12) 45%,
+    transparent 70%
+  );
+}
+
+.contact-location {
+  color: #7a5a30;
+  background: rgba(201, 164, 106, 0.16);
+  border-color: rgba(154, 116, 66, 0.3);
+}
+
+.whatsapp-card {
+  color: #fff;
+  background: linear-gradient(145deg, #2fd16b 0%, #1aa257 50%, #0f7f5c 100%);
+  border-color: transparent;
+  box-shadow: 0 2px 6px rgba(15, 127, 92, 0.15), 0 24px 50px rgba(15, 127, 92, 0.3);
+}
+
+.whatsapp-card:hover {
+  border-color: transparent;
+  box-shadow: 0 2px 6px rgba(15, 127, 92, 0.2), 0 30px 60px rgba(15, 127, 92, 0.4);
+}
+
+.whatsapp-card::before {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 65%);
+}
+
+.whatsapp-badge {
+  color: #0f7f5c;
+  background: #fff;
+}
+
+.whatsapp-badge::before {
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  animation-name: ping-white;
+}
+
+@keyframes ping-white {
+  to { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+}
+
+.whatsapp-icon {
+  color: #fff;
+  opacity: 0.28;
+}
+
+.whatsapp-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.whatsapp-cta {
+  align-self: flex-start;
+  padding: 0.6rem 1.1rem;
+  color: #0f7f5c;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.social-card {
+  background: #fbf8f2;
+  border-color: var(--border);
+}
+
+.social-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.social-card--email .social-card-icon {
+  border: 1px solid var(--border);
+}
+
+.contact-footnote {
+  color: var(--muted);
+}
+
+/* Bandeau défilant plus fin et plus discret */
+.ribbon,
+.ribbon-wrap .ribbon {
+  padding: 0.5rem 0;
+  rotate: -1deg;
+  box-shadow: 0 8px 20px rgba(127, 95, 51, 0.25);
+}
+
+.ribbon-group span {
+  gap: 1.1rem;
+  padding-right: 1.1rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  letter-spacing: 0.12em;
+}
+
+.ribbon-group span::after {
+  width: 0.35rem;
+  height: 0.35rem;
+}
+
+.ribbon-wrap {
+  margin: -1.9rem 0 -0.75rem;
+  padding: 0.75rem 0;
+}
+
+@media (max-width: 768px) {
+  .ribbon,
+  .ribbon-wrap .ribbon {
+    padding: 0.4rem 0;
+  }
+
+  .ribbon-wrap {
+    margin-top: -1.6rem;
+  }
 }

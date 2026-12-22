@@ -8,7 +8,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; connect-src 'self'; form-action 'self'; base-uri 'none'"
     />
-    <meta name="theme-color" content="#07090f" />
+    <meta name="theme-color" content="#f6f4ef" />
     <title>Admin | Captain Coach</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
@@ -20,27 +20,31 @@
   <body>
     <main>
       <header>
-        <h1>Plats du jour</h1>
+        <div class="brand">
+          <img src="/images/CC.png" alt="Captain Coach" width="1594" height="1046" />
+          <h1>Plats du jour</h1>
+        </div>
         <button id="logout" class="link" type="button" hidden>Se déconnecter</button>
       </header>
 
       <p id="loading">Chargement…</p>
 
-      <form id="login" hidden>
+      <form id="login" class="card" hidden>
+        <p class="hint">Espace réservé à Captain Coach.</p>
         <input type="text" name="username" value="admin" autocomplete="username" hidden />
         <label for="password">Mot de passe</label>
         <input id="password" type="password" autocomplete="current-password" required />
         <button class="primary" type="submit">Se connecter</button>
       </form>
 
-      <section id="list" hidden>
+      <section id="list" class="card" hidden>
         <p id="state" class="state"></p>
         <ul id="plats"></ul>
         <button id="add" class="primary" type="button">Ajouter un plat</button>
         <a class="link" href="/#plats-du-jour" target="_blank" rel="noopener">Voir le site</a>
       </section>
 
-      <form id="editor" hidden>
+      <form id="editor" class="card" hidden>
         <h2 id="editor-title"></h2>
 
         <label class="photo" for="photo">
